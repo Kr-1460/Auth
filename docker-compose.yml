@@ -1,0 +1,23 @@
+services:
+  auth:
+    image: ${DOCKER_REGISTRY-}auth
+    build:
+      context: .
+      dockerfile: Auth/Dockerfile
+    ports:
+    - "5284:8080"
+    - "7086:8081"
+  dbuser:
+   image: postgres:13
+   container_name: db_users
+   restart: always
+   environment:
+    POSTGRES_USER: postgres
+    POSTGRES_PASSWORD: 1234
+    POSTGRES_DB: service
+   ports:
+   - "5432:5432"
+   volumes:
+   - users_data:/var/lib/postgresql/data
+volumes:
+  users_data:
