@@ -5,10 +5,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using Microsoft.Extensions.Options;
-using Entities;
 using System.Security.Claims;
 using Microsoft.IdentityModel.Tokens;
 using System.IdentityModel.Tokens.Jwt;
+using Domain.Entities;
 
 namespace Service;
 
@@ -25,7 +25,7 @@ public sealed class JWTTokenHandler:IJWTTokenHandler
     {
         var claim = new List<Claim>
         {
-            new Claim(ClaimTypes.Role,user.Role),
+            new Claim(ClaimTypes.Role,user.Role.ToString()),
             new Claim(ClaimTypes.NameIdentifier,user.Id.ToString())
         };
         var credentials = new SigningCredentials(new SymmetricSecurityKey(Encoding.UTF8.GetBytes(_options.SecretKey)),

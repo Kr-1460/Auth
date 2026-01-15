@@ -6,14 +6,14 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Repositories;//ddelete
+namespace Repositories;//delete
 
-public class DBContextFactory : IDesignTimeDbContextFactory<DbContext>
+public class DBContextFactory //: IDesignTimeDbContextFactory<DbContext>
 {
-    public UserDbContext CreateDbContext(string[] args)
+  /* public AppDbContext DbContext(string[] args)
     {
-        var optionbuilder = new DbContextOptionsBuilder<UserDbContext>();
+        var optionbuilder = new DbContextOptionsBuilder<AppDbContext>();
         optionbuilder.UseNpgsql("Host=dbuser;Port=5432;Database=service;Username=postgres;Password=1234");
-        return new UserDbContext(optionbuilder.Options);
-    }
+        return new AppDbContext(optionbuilder.Options);
+    }*/
 }

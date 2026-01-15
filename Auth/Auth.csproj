@@ -27,9 +27,12 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Entities\Entities.csproj" />
-    <ProjectReference Include="..\Repositories\Repositories.csproj" />
-    <ProjectReference Include="..\Service\Service.csproj" />
+    <ProjectReference Include="..\..\Auth.Presentation\Auth.Presentation.csproj" />
+    <ProjectReference Include="..\..\DTOs\Auth.Contracts.csproj" />
+    <ProjectReference Include="..\..\IserviceContracts\Auth.Services.Abstractions.csproj" />
+    <ProjectReference Include="..\Entities\Auth.Domain.csproj" />
+    <ProjectReference Include="..\Repositories\Auth.Persistance.csproj" />
+    <ProjectReference Include="..\Service\Auth.Services.csproj" />
   </ItemGroup>
 
 </Project>

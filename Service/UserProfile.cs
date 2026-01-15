@@ -1,5 +1,5 @@
 ﻿using AutoMapper;
-using Entities;
+using Domain.Entities;
 using Service.DTOs;
 using System;
 using System.Collections.Generic;

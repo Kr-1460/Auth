@@ -5,13 +5,24 @@ VisualStudioVersion = 17.14.36717.8
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth", "Auth\Auth.csproj", "{1CBC8483-CC74-4502-BAE8-9D9375DE0908}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Entities", "Entities\Entities.csproj", "{C19048D8-7C5E-4061-AAF0-9666A3C6DA5A}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Domain", "Entities\Auth.Domain.csproj", "{C19048D8-7C5E-4061-AAF0-9666A3C6DA5A}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Repositories", "Repositories\Repositories.csproj", "{A6910DE8-7061-41F6-9BF4-1E6223847342}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Persistance", "Repositories\Auth.Persistance.csproj", "{A6910DE8-7061-41F6-9BF4-1E6223847342}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Service", "Service\Service.csproj", "{50A982D9-4C3A-4590-A6BC-18D7306058D9}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Services", "Service\Auth.Services.csproj", "{50A982D9-4C3A-4590-A6BC-18D7306058D9}"
 EndProject
 Project("{E53339B2-1760-4266-BCC7-CA923CBCF16C}") = "docker-compose", "docker-compose.dcproj", "{81DDED9D-158B-E303-5F62-77A2896D2A5A}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Services.Abstractions", "..\IserviceContracts\Auth.Services.Abstractions.csproj", "{484BEE02-B395-4601-ADD9-D4C016610FAC}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Contracts", "..\DTOs\Auth.Contracts.csproj", "{B0AFE9B5-AF32-4162-AA9F-AA1E6795F2DD}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Auth.Presentation", "..\Auth.Presentation\Auth.Presentation.csproj", "{4C77F1A1-B53A-4F13-96CE-B1CB298C6D1D}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Элементы решения", "Элементы решения", "{754FC069-D67B-A9D7-50A1-8D1CA196D8F1}"
+	ProjectSection(SolutionItems) = preProject
+		creads.env = creads.env
+	EndProjectSection
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
@@ -39,6 +50,18 @@ Global
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{81DDED9D-158B-E303-5F62-77A2896D2A5A}.Release|Any CPU.Build.0 = Release|Any CPU
+		{484BEE02-B395-4601-ADD9-D4C016610FAC}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{484BEE02-B395-4601-ADD9-D4C016610FAC}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{484BEE02-B395-4601-ADD9-D4C016610FAC}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{484BEE02-B395-4601-ADD9-D4C016610FAC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B0AFE9B5-AF32-4162-AA9F-AA1E6795F2DD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B0AFE9B5-AF32-4162-AA9F-AA1E6795F2DD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B0AFE9B5-AF32-4162-AA9F-AA1E6795F2DD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B0AFE9B5-AF32-4162-AA9F-AA1E6795F2DD}.Release|Any CPU.Build.0 = Release|Any CPU
+		{4C77F1A1-B53A-4F13-96CE-B1CB298C6D1D}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{4C77F1A1-B53A-4F13-96CE-B1CB298C6D1D}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{4C77F1A1-B53A-4F13-96CE-B1CB298C6D1D}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{4C77F1A1-B53A-4F13-96CE-B1CB298C6D1D}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

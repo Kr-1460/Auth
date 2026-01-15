@@ -1,5 +1,7 @@
-﻿using AutoMapper;
-using Entities;
+﻿using Auth.Contracts.DTOs;
+using AutoMapper;
+using Domain.Abstraction;
+using Domain.Entities;
 using Service.DTOs;
 using Service.PasswordHasher;
 using System.ComponentModel.DataAnnotations;
@@ -21,21 +23,25 @@ public sealed class UserService : IUserService
         _mapper = mapper;
     }
 
-    public async Task<(string, GetUserDTO)> AddUserAsync(CreateUserDTO createUser, CancellationToken token)
+    public async Task<UserWithTokenDTO> AddUserAsync(CreateUserDTO createUser, CancellationToken token)
     {
-       
         var newUser = new User
         {
             Id = new Guid(),
             Name = createUser.Name,
             Email = createUser.Email,
-            Role = UserRole.
+            Role = Enum.Parse<UserRole>(createUser.Role, true),
             Password = _passwordHasher.Generate(createUser.Password)
         };
         var jwttoken = _jwttoken.GenerateToken(newUser);
         if (jwttoken is null) { return null; }
         await _repository.AddUserAsync(newUser, token);
-        return (jwttoken, _mapper.Map<GetUserDTO>(newUser));
+        var user = _mapper.Map<GetUserDTO>(newUser);
+        return new UserWithTokenDTO
+        {
+            User=user,
+            Token=jwttoken
+        };
     }
 
     public async Task DeleteUserAsync(Guid id, CancellationToken token)
@@ -65,7 +71,7 @@ public sealed class UserService : IUserService
     {
         var user = await _repository.GetUserByEmailAsync(logUser.Email, token);
         if (user is null) { throw new ValidationException("user isn't exist"); }
-        string accesstoken = string.Empty;//бяка, переделать
+        string accesstoken = string.Empty;
         var isHashed = _passwordHasher.Verify(logUser.Password, user.Password);
         if (isHashed)
         {

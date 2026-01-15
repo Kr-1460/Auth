@@ -17,7 +17,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Entities\Entities.csproj" />
+    <ProjectReference Include="..\..\DTOs\Auth.Contracts.csproj" />
+    <ProjectReference Include="..\..\IserviceContracts\Auth.Services.Abstractions.csproj" />
   </ItemGroup>
 
 </Project>

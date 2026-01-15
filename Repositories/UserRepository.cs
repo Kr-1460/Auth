@@ -1,4 +1,5 @@
-﻿using Entities;
+﻿using Domain.Abstraction;
+using Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace Repositories;
