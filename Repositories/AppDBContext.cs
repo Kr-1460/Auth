@@ -8,11 +8,10 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace Repositories
+namespace Repositories;
+
+public class AppDbContext : DbContext
 {
-    public class UserDbContext :DbContext
-    {
-        public UserDbContext(DbContextOptions<UserDbContext>options):base(options) { }
-        public DbSet<UserEntity> users { get; set; }
-    }
+    public AppDbContext(DbContextOptions <AppDbContext> options) : base(options) { }
+    public DbSet<User> Users { get; set; }
 }
